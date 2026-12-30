@@ -1,0 +1,44 @@
+name: evals
+on:
+  pull_request:
+  schedule:
+    - cron: "17 1 * * *"      # nightly, 06:47 in India
+permissions:
+  contents: read
+concurrency:
+  group: evals-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  offline:                    # free: no model, no keys
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+          -r requirements-serve.txt pytest
+      - run: pytest -q
+
+  quality:                    # paid: real model
+    needs: offline
+    # Forked pull requests do not receive secrets.
+    if: github.event_name == 'schedule' ||
+        !github.event.pull_request.head.repo.fork
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LLM_PROVIDER: openai
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - name: Smoke set on pull requests
+        if: github.event_name == 'pull_request'
+        run: python ch16_04_gate.py --split smoke
+      - name: Full set every night
+        if: github.event_name == 'schedule'
+        run: python ch16_04_gate.py

@@ -1,0 +1,26 @@
+# docker compose -f compose.yaml -f gateway/compose.gateway.yaml up
+services:
+  gateway:
+    # Pin a digest you verified. Never "latest".
+    image: ${LITELLM_IMAGE:?set ghcr.io/...@sha256 digest}
+    command: ["--config", "/app/config.yaml", "--port", "4000"]
+    environment:
+      LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY:?required}
+      LITELLM_SALT_KEY: ${LITELLM_SALT_KEY:?required}
+      DATABASE_URL: ${GATEWAY_DATABASE_URL:?required}
+      PRIMARY_MODEL: openai/gpt-6-luna
+      PRIMARY_API_BASE: https://api.openai.com/v1
+      PRIMARY_API_KEY: ${OPENAI_API_KEY:?required}
+      BACKUP_MODEL: ${BACKUP_MODEL:?required}
+      BACKUP_API_BASE: ${BACKUP_API_BASE:?required}
+      BACKUP_API_KEY: ${BACKUP_API_KEY:?required}
+    volumes:
+      - ./gateway/litellm_config.yaml:/app/config.yaml:ro
+    expose: ["4000"]          # inside the network only
+
+  app:
+    depends_on: [gateway]
+    environment:
+      LLM_PROVIDER: gateway
+      LLM_GATEWAY_URL: http://gateway:4000/v1
+      LLM_GATEWAY_KEY: ${LLM_GATEWAY_KEY:?a virtual key}

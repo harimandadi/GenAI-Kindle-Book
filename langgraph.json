@@ -1,0 +1,20 @@
+{
+  "dependencies": ["pyjwt[crypto]", "pycryptodome", "."],
+  "graphs": {
+    "loan_review": "./ch11_04_loan_graph.py:graph",
+    "policy_qa": "./ch17_07_server_graphs.py:policy_qa",
+    "waiting_report": "./ch17_07_server_graphs.py:waiting_report"
+  },
+  "auth": {
+    "path": "./ch19_01_server_auth.py:auth",
+    "disable_studio_auth": true
+  },
+  "checkpointer": {
+    "ttl": {
+      "strategy": "delete",
+      "sweep_interval_minutes": 60,
+      "default_ttl": 43200
+    }
+  },
+  "env": ".env"
+}

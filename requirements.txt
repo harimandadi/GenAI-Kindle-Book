@@ -1,0 +1,25 @@
+# file: requirements.txt (Part 1 — Verified Baseline)
+openai>=1.60.0,<2.0.0
+python-dotenv>=1.0.1,<2.0.0
+pydantic>=2.9.0,<3.0.0
+langchain>=1.7.0,<2.0.0
+langchain-core>=1.0.0,<2.0.0
+langchain-openai>=1.0.0,<2.0.0
+langchain-chroma>=0.2.0
+# langchain-community is sunset: kept only for loaders and FAISS
+langchain-community>=0.3.0,<0.5
+langchain-classic>=1.0.0            # Required for Ch. 3 Step 5 retrieval chains in v1
+langchain-text-splitters>=0.3.0
+langchain-ollama>=0.2.0
+langchain-huggingface>=0.1.0
+langgraph>=1.2.0,<2.0.0
+langgraph-checkpoint-sqlite>=3.0.0
+beautifulsoup4>=4.12.0
+pypdf>=4.0.0                        # Required for PyPDFLoader in Ch. 3 Step 1
+sqlalchemy[asyncio]>=2.0
+rank-bm25>=0.2.2
+deepagents>=0.7,<0.8
+langsmith[otel]>=0.4.25
+faiss-cpu>=1.8.0
+chromadb>=0.5.0
+sentence-transformers>=3.0.0
