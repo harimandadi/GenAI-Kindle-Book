@@ -1,0 +1,28 @@
+# Aliases the application uses; providers can change behind them.
+model_list:
+  - model_name: bank-chat
+    litellm_params:
+      model: os.environ/PRIMARY_MODEL
+      api_base: os.environ/PRIMARY_API_BASE
+      api_key: os.environ/PRIMARY_API_KEY
+  - model_name: bank-chat-backup
+    litellm_params:
+      model: os.environ/BACKUP_MODEL
+      api_base: os.environ/BACKUP_API_BASE
+      api_key: os.environ/BACKUP_API_KEY
+  - model_name: bank-embed     # no fallback: vectors differ
+    litellm_params:
+      model: openai/text-embedding-3-small
+      api_base: os.environ/PRIMARY_API_BASE
+      api_key: os.environ/PRIMARY_API_KEY
+
+router_settings:
+  num_retries: 1
+  timeout: 20
+  fallbacks: [{"bank-chat": ["bank-chat-backup"]}]
+
+litellm_settings:
+  drop_params: true            # skip what a provider rejects
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY

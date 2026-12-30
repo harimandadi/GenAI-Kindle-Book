@@ -1,0 +1,21 @@
+{
+  "dependencies": ["pyjwt[crypto]", "pycryptodome", ".",
+                   "./shared", "./part1_foundations", "./part2_agents", "./part3_langgraph", "./part4_rag", "./part5_observability", "./part6_production", "./part7_guardrails_gateway", "./part8_mcp_deep_agents"],
+  "graphs": {
+    "loan_review": "./part3_langgraph/ch11_04_loan_graph.py:graph",
+    "policy_qa": "./part6_production/ch17_07_server_graphs.py:policy_qa",
+    "waiting_report": "./part6_production/ch17_07_server_graphs.py:waiting_report"
+  },
+  "auth": {
+    "path": "./part6_production/ch19_01_server_auth.py:auth",
+    "disable_studio_auth": true
+  },
+  "checkpointer": {
+    "ttl": {
+      "strategy": "delete",
+      "sweep_interval_minutes": 60,
+      "default_ttl": 43200
+    }
+  },
+  "env": ".env"
+}

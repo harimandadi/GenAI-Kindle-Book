@@ -1,0 +1,5 @@
+product,fee,value,unit
+home,processing,0.50,percent
+home,late_emi,2,percent
+car,processing,1.00,percent
+car,late_emi,3,percent

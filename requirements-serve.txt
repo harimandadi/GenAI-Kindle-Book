@@ -1,0 +1,14 @@
+# Part 6, on top of requirements.txt
+fastapi>=0.135
+uvicorn[standard]
+psycopg[binary,pool]
+langgraph-checkpoint-postgres
+langgraph-checkpoint-sqlite
+langgraph-sdk
+langgraph-cli[inmem]
+pyjwt[crypto]
+pycryptodome
+prometheus-client
+# Part 8: MCP server and client
+mcp>=2.4,<3
+langchain[mcp]>=1.7.0,<2.0.0
