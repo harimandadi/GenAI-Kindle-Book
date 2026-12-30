@@ -35,5 +35,6 @@ skipped unless TEST_DATABASE_URL is set.
 | `part6_production/` | Chapters 17-19 |
 | `part7_guardrails_gateway/` | Chapters 20-21 |
 | `part8_mcp_deep_agents/` | Chapters 22-23, agent skills |
+| `part9_deployment/` | Chapters 24-26: environments, Azure, releases |
 | `tests/` | one or more test files per chapter |
 | `gateway/`, `monitoring/` | gateway and Prometheus configuration |

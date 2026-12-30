@@ -6,7 +6,7 @@ RUN pip install --no-cache-dir -r requirements.txt \
 COPY . .
 ENV PYTHONPATH="/app/shared:/app/part1_foundations:/app/part2_agents"
 ENV PYTHONPATH="$PYTHONPATH:/app/part3_langgraph:/app/part4_rag:/app/part5_observability"
-ENV PYTHONPATH="$PYTHONPATH:/app/part6_production:/app/part7_guardrails_gateway:/app/part8_mcp_deep_agents"
+ENV PYTHONPATH="$PYTHONPATH:/app/part6_production:/app/part7_guardrails_gateway:/app/part8_mcp_deep_agents:/app/part9_deployment"
 RUN useradd --create-home app && chown -R app /app
 USER app
 EXPOSE 8000
