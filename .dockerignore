@@ -1,5 +1,0 @@
-.env
-*.db
-saved_index
-__pycache__
-.git

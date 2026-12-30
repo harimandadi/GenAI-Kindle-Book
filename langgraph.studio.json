@@ -1,7 +1,0 @@
-{
-  "dependencies": ["."],
-  "graphs": {
-    "loan_review": "./ch11_04_loan_graph.py:graph"
-  },
-  "env": ".env"
-}
